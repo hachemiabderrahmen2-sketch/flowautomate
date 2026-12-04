@@ -1,5 +1,5 @@
 
-const API = "http://127.0.0.1:8004/api";
+const API = `${(import.meta.env.VITE_API_URL || "http://127.0.0.1:8004").replace(/\/$/, "")}/api`;
 
 async function request(path: string, options?: RequestInit) {
   const response = await fetch(`${API}${path}`, options);

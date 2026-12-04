@@ -16,7 +16,9 @@ app = FastAPI(title="FlowAutomate API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5177"],
+   allow_origins=[
+    "http://localhost:5177",
+    "https://flowautomate-cyan.vercel.app"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
