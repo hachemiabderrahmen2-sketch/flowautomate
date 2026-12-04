@@ -14,11 +14,15 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="FlowAutomate API")
 
+from fastapi.middleware.cors import CORSMiddleware
+
 app.add_middleware(
     CORSMiddleware,
-   allow_origins=[
-    "http://localhost:5177",
-    "https://flowautomate-cyan.vercel.app"],
+    allow_origins=[
+        "http://localhost:5177",
+        "https://flowautomate-cyan.vercel.app",
+        "https://flowautomate-b4n6ku8xy-hachemiabderrahmen2-sketch.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
