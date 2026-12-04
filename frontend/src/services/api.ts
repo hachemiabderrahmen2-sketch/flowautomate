@@ -1,5 +1,7 @@
 
-const API = `${(import.meta.env.VITE_API_URL || "http://127.0.0.1:8004").replace(/\/$/, "")}/api`;
+const API = import.meta.env.PROD
+  ? "https://flowautomate-cvap.onrender.com/api"
+  : "http://127.0.0.1:8004/api";
 
 async function request(path: string, options?: RequestInit) {
   const response = await fetch(`${API}${path}`, options);
